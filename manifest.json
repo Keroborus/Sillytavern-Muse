@@ -1,0 +1,14 @@
+{
+    "display_name": "Muse - writing assistant",
+    "description": "A writing partner outside the roleplay: brainstorm and build personas, characters, sections and lorebook entries with a model of your choice (a Connection Profile), then save what it writes. Works with Dossier.",
+    "loading_order": 60,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Personal",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "",
+    "auto_update": false
+}

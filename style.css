@@ -1,0 +1,91 @@
+/* Muse 1.0.0: the writing assistant panel. Colours follow Yggdrasil's --lrt-* variables when they are there, else
+   SillyTavern's theme. */
+.muse-panel {
+  --m-bg: var(--lrt-bg, var(--SmartThemeBlurTintColor, #17161d));
+  --m-surf: var(--lrt-surface-2, color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 6%, var(--m-bg)));
+  --m-surf2: var(--lrt-surface-3, color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 11%, var(--m-bg)));
+  --m-line: var(--lrt-line, color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 13%, transparent));
+  --m-text: var(--lrt-text, var(--SmartThemeBodyColor, #eee));
+  --m-muted: var(--lrt-muted, color-mix(in srgb, var(--m-text) 72%, transparent));
+  --m-accent: var(--lrt-accent, var(--SmartThemeQuoteColor, #e09a2b));
+  position: fixed; top: 0; right: 0; z-index: 9005;
+  /* an explicit height, not bottom: 0 (on phones SillyTavern puts a transform on <html>, which is 0px tall) */
+  height: 100vh; height: 100dvh; width: min(480px, 100vw);
+  display: flex; flex-direction: column; box-sizing: border-box;
+  background: var(--m-bg); color: var(--m-text); border-left: 1px solid var(--m-line);
+  box-shadow: -12px 0 40px rgb(0 0 0 / .45); font-size: 15px;
+}
+.muse-panel *, .muse-panel *::before, .muse-panel *::after { box-sizing: border-box; }
+.muse-panel button { font: inherit; color: inherit; cursor: pointer; }
+.muse-head { display: flex; align-items: center; gap: 6px; padding: 10px 10px 8px 14px; border-bottom: 1px solid var(--m-line); }
+.muse-title { white-space: nowrap; font-size: 1.05em; }
+.muse-title i { color: var(--m-accent); margin-right: 4px; }
+.muse-panel select.text_pole { margin: 0; min-width: 0; height: 32px; padding: 0 8px; }
+.muse-threads { flex: 1 1 auto; }
+.muse-ib { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--m-muted); }
+.muse-ib:hover, .muse-ib:focus-visible { background: var(--m-surf2); color: var(--m-text); outline: none; }
+.muse-conf { display: flex; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--m-line); }
+.muse-conf label { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--m-muted); }
+.muse-conf label:first-child { flex: 1 1 auto; }
+.muse-conf select { flex: 1 1 auto; }
+.muse-attach { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px; }
+.muse-attach:not(:empty) { padding: 8px 14px; border-bottom: 1px solid var(--m-line); }
+.muse-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--m-accent) 16%, transparent); font-size: 13px; font-weight: 600; }
+.muse-chip small { font-weight: 400; opacity: .7; }
+.muse-chip button { border: 0; background: transparent; width: 22px; height: 22px; border-radius: 50%; padding: 0; color: var(--m-muted); }
+.muse-chip button:hover { background: var(--m-surf2); color: var(--m-text); }
+.muse-msgs { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; }
+.muse-msg { display: flex; flex-direction: column; gap: 4px; max-width: 100%; }
+.muse-msg.is-user { align-items: flex-end; }
+.muse-bubble { padding: 10px 13px; border-radius: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--m-surf); border: 1px solid var(--m-line); max-width: 100%; }
+.muse-msg.is-user .muse-bubble { background: color-mix(in srgb, var(--m-accent) 18%, var(--m-surf)); border-color: transparent; max-width: 88%; }
+.muse-bubble h4, .muse-bubble h5 { margin: .4em 0 .2em; font-size: 1em; color: var(--m-accent); }
+.muse-li { display: block; padding-left: .2em; }
+.muse-tools { display: flex; gap: 2px; opacity: .55; transition: opacity .15s; }
+.muse-msg:hover .muse-tools, .muse-msg:focus-within .muse-tools { opacity: 1; }
+@media (hover: none) { .muse-tools { opacity: 1; } }
+.muse-dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+.muse-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--m-muted); animation: muse-dot 1s infinite ease-in-out; }
+.muse-dots i:nth-child(2) { animation-delay: .15s; } .muse-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes muse-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.muse-hello { margin: auto 0; display: flex; flex-direction: column; gap: 14px; color: var(--m-muted); }
+.muse-hello p { margin: 0; line-height: 1.5; }
+.muse-small { font-size: 13px; }
+.muse-starters { display: flex; flex-wrap: wrap; gap: 8px; }
+.muse-starter { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--m-line); background: var(--m-surf); color: var(--m-text); }
+.muse-starter:hover, .muse-starter:focus-visible { border-color: var(--m-accent); outline: none; }
+.muse-starter i { color: var(--m-accent); }
+.muse-form { padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--m-line); display: flex; flex-direction: column; gap: 6px; }
+.muse-panel textarea.muse-input { margin: 0; width: 100%; min-height: 64px; max-height: 240px; resize: none; line-height: 1.45; }
+.muse-send-row { display: flex; align-items: center; gap: 6px; }
+.muse-grow { flex: 1; }
+.muse-panel .menu_button { margin: 0; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.muse-panel [hidden] { display: none !important; }
+/* the chat column makes room for the panel on wide screens */
+@media (min-width: 1200px) { html.muse-open #sheld { margin-right: min(480px, 34vw); } }
+@media (max-width: 760px) { .muse-panel { width: 100vw; border-left: 0; } }
+
+/* menus and pop-ups */
+.muse-menu { position: fixed; z-index: 10100; display: flex; flex-direction: column; padding: 6px; border-radius: 12px;
+  background: var(--lrt-surface, var(--SmartThemeBlurTintColor, #1d1c24)); border: 1px solid var(--lrt-line-strong, rgb(255 255 255 / .2)); box-shadow: 0 14px 40px rgb(0 0 0 / .5); }
+.muse-menu-item { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--lrt-text, var(--SmartThemeBodyColor, #eee)); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.muse-menu-item:hover, .muse-menu-item:focus { background: var(--lrt-surface-3, rgb(255 255 255 / .08)); outline: none; }
+.muse-menu-item i { width: 16px; text-align: center; opacity: .7; }
+.muse-menu-item.muse-danger { color: #e5534b; }
+.muse-menu-sep { height: 1px; margin: 4px 6px; background: var(--lrt-line, rgb(255 255 255 / .12)); }
+.muse-pick, .muse-review { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.muse-pick h3, .muse-review h3 { margin: 0; }
+.muse-pick-list { display: flex; flex-direction: column; gap: 4px; max-height: 58vh; overflow: auto; }
+.muse-pick-row { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px; cursor: pointer; font: inherit; color: inherit; border: 1px solid var(--lrt-line, rgb(255 255 255 / .1)); background: var(--lrt-surface-2, rgb(255 255 255 / .04)); }
+.muse-pick-row:hover, .muse-pick-row:focus-visible { border-color: var(--lrt-accent, var(--SmartThemeQuoteColor, #e09a2b)); outline: none; }
+.muse-pick-row.is-persona { grid-template-columns: 40px 1fr; align-items: center; column-gap: 10px; }
+.muse-pick-row.is-persona img { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.muse-pick-row[hidden] { display: none; }
+.muse-f { display: flex; flex-direction: column; gap: 4px; }
+.muse-f > span { font-size: 13px; font-weight: 600; opacity: .8; }
+.muse-review textarea, .muse-review input[type="text"] { margin: 0; width: 100%; }
+.muse-rsecs { display: flex; flex-direction: column; gap: 10px; }
+.muse-rsec { border: 1px solid var(--lrt-line, rgb(255 255 255 / .14)); border-radius: 10px; padding: 8px 10px 10px; margin: 0; }
+.muse-rsec legend label { display: flex; align-items: center; gap: 8px; }
+.muse-rsec legend input[type="text"] { font-weight: 700; }
+.muse-hint { font-size: 13px; opacity: .75; margin: 0; }
